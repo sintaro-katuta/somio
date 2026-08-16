@@ -50,7 +50,7 @@ struct HomeView: View {
                 .padding(.vertical, 20)
             }
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $isShowingTomorrowSheet) {
+            .fullScreenCover(isPresented: $isShowingTomorrowSheet) {
                 ChangeTomorrowView(store: store)
             }
             .sheet(isPresented: $isShowingSettings) {

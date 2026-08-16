@@ -7,8 +7,10 @@ struct ChangeTomorrowView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+            ZStack {
+                SomioTheme.mist.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
                     Text("明日だけ変更")
                         .font(.system(size: 28, weight: .bold, design: .rounded))
                         .foregroundStyle(SomioTheme.ink)
@@ -36,9 +38,11 @@ struct ChangeTomorrowView: View {
                     }
                     .padding(16)
                     .background(SomioTheme.lavenderSoft.opacity(0.5), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
+                    .padding(.bottom, 160)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
             }
             .safeAreaInset(edge: .bottom) { actionArea }
             .toolbar {
@@ -51,9 +55,6 @@ struct ChangeTomorrowView: View {
                 else { selectedTime = store.alarmTimeForTomorrow() ?? store.weekdayTime }
             }
         }
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
-        .interactiveDismissDisabled(false)
     }
 
     private var actionArea: some View {
@@ -78,6 +79,6 @@ struct ChangeTomorrowView: View {
         .padding(.horizontal, 24)
         .padding(.top, 14)
         .padding(.bottom, 8)
-        .background(.ultraThinMaterial)
+        .background(SomioTheme.mist.opacity(0.96))
     }
 }
