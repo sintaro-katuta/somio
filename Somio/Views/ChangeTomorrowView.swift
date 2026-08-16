@@ -7,34 +7,40 @@ struct ChangeTomorrowView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 24) {
-                Text("明日だけ変更")
-                    .font(.title2.bold())
-                Text("普段のルールは変わりません。明日のアラーム後、自動で元に戻ります。")
-                    .foregroundStyle(.secondary)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("明日だけ変更")
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundStyle(SomioTheme.ink)
+                    Text("普段のルールは変わりません。明日のアラーム後、自動で元に戻ります。")
+                        .font(.subheadline)
+                        .foregroundStyle(SomioTheme.quiet)
 
-                DatePicker("起きる時刻", selection: $selectedTime, displayedComponents: .hourAndMinute)
-                    .datePickerStyle(.wheel)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("起きる時刻").font(.headline)
+                        DatePicker("起きる時刻", selection: $selectedTime, displayedComponents: .hourAndMinute)
+                            .labelsHidden()
+                            .datePickerStyle(.wheel)
+                            .frame(height: 180)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(SomioTheme.mist, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
 
-                Button("明日だけこの時刻にする") {
-                    store.setTomorrowAlarm(at: selectedTime)
-                    dismiss()
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("一度だけの変更", systemImage: "arrow.uturn.backward.circle")
+                            .font(.subheadline.weight(.semibold))
+                        Text(store.routineDescriptionAfterTomorrow())
+                            .font(.footnote)
+                            .foregroundStyle(SomioTheme.quiet)
+                    }
+                    .padding(16)
+                    .background(SomioTheme.lavenderSoft.opacity(0.5), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .frame(maxWidth: .infinity)
-
-                Button("明日は鳴らさない", role: .destructive) {
-                    store.skipTomorrow()
-                    dismiss()
-                }
-                .frame(maxWidth: .infinity)
-
-                Spacer()
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
             }
-            .padding(24)
-            .navigationTitle("Somio")
-            .navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .bottom) { actionArea }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("閉じる") { dismiss() }
@@ -45,5 +51,33 @@ struct ChangeTomorrowView: View {
                 else { selectedTime = store.alarmTimeForTomorrow() ?? store.weekdayTime }
             }
         }
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(false)
+    }
+
+    private var actionArea: some View {
+        VStack(spacing: 10) {
+            Button("明日だけこの時刻にする") {
+                store.setTomorrowAlarm(at: selectedTime)
+                dismiss()
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 17)
+            .foregroundStyle(.white)
+            .background(SomioTheme.lavender, in: Capsule())
+
+            Button("明日は鳴らさない", role: .destructive) {
+                store.skipTomorrow()
+                dismiss()
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
+        .background(.ultraThinMaterial)
     }
 }

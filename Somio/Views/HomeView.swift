@@ -1,6 +1,8 @@
 import SwiftUI
+import UIKit
 
 struct HomeView: View {
+    @Environment(\.openURL) private var openURL
     @Bindable var store: AlarmStore
     @State private var isShowingTomorrowSheet = false
     @State private var isShowingSettings = false
@@ -35,18 +37,19 @@ struct HomeView: View {
 
                     Spacer()
                     alarmState
+                    if needsAlarmAction {
+                        Button(alarmActionTitle) {
+                            performAlarmAction()
+                        }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(SomioTheme.lavender)
+                        .padding(.top, 10)
+                    }
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 20)
             }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("通常設定", systemImage: "slider.horizontal.3") {
-                        isShowingSettings = true
-                    }
-                }
-            }
             .sheet(isPresented: $isShowingTomorrowSheet) {
                 ChangeTomorrowView(store: store)
             }
@@ -98,7 +101,7 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 34)
         .padding(.horizontal, 24)
-        .background(.white.opacity(0.76), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+        .background(.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .shadow(color: SomioTheme.lavender.opacity(0.10), radius: 30, y: 16)
     }
 
@@ -125,7 +128,7 @@ struct HomeView: View {
         }
         .foregroundStyle(SomioTheme.quiet)
         .padding(.horizontal, 14).padding(.vertical, 12)
-        .background(.white.opacity(0.62), in: Capsule())
+        .background(.white.opacity(0.88), in: Capsule())
     }
 
     private var schedulerText: String {
@@ -139,6 +142,25 @@ struct HomeView: View {
     }
 
     private var schedulerSymbol: String { store.scheduler.status == .scheduled ? "checkmark.circle.fill" : "exclamationmark.circle" }
+
+    private var needsAlarmAction: Bool {
+        switch store.scheduler.status {
+        case .notDetermined, .denied: true
+        default: false
+        }
+    }
+
+    private var alarmActionTitle: String {
+        store.scheduler.status == .denied ? "設定を開く" : "アラームを許可する"
+    }
+
+    private func performAlarmAction() {
+        if store.scheduler.status == .denied {
+            openURL(URL(string: UIApplication.openSettingsURLString)!)
+        } else {
+            Task { _ = await store.authorizeAndSchedule() }
+        }
+    }
 
     private var statusText: String {
         switch store.tomorrowOverride {
