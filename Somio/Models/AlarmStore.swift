@@ -59,9 +59,10 @@ final class AlarmStore {
         scheduleNextAlarm()
     }
 
-    func authorizeAndSchedule() async {
-        guard await scheduler.requestAuthorization() else { return }
+    func authorizeAndSchedule() async -> Bool {
+        guard await scheduler.requestAuthorization() else { return false }
         scheduleNextAlarm()
+        return true
     }
 
     func scheduleNextAlarm() {

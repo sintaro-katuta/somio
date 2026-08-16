@@ -14,6 +14,7 @@
 		A00000000000000000000005 /* Views/ChangeTomorrowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Views/ChangeTomorrowView.swift */; };
 		A00000000000000000000006 /* Views/RoutineSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* Views/RoutineSettingsView.swift */; };
 		A00000000000000000000007 /* Models/AlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* Models/AlarmScheduler.swift */; };
+		A00000000000000000000008 /* Views/SomioTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* Views/SomioTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +26,7 @@
 		A00000000000000000000015 /* Views/ChangeTomorrowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ChangeTomorrowView.swift; sourceTree = "<group>"; };
 		A00000000000000000000016 /* Views/RoutineSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RoutineSettingsView.swift; sourceTree = "<group>"; };
 		A00000000000000000000017 /* Models/AlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AlarmScheduler.swift; sourceTree = "<group>"; };
+		A00000000000000000000018 /* Views/SomioTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SomioTheme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +54,7 @@
 				A00000000000000000000011 /* SomioApp.swift */,
 				A00000000000000000000012 /* Models/AlarmStore.swift */,
 				A00000000000000000000017 /* Models/AlarmScheduler.swift */,
+				A00000000000000000000018 /* Views/SomioTheme.swift */,
 				A00000000000000000000013 /* Views/HomeView.swift */,
 				A00000000000000000000014 /* Views/OnboardingView.swift */,
 				A00000000000000000000015 /* Views/ChangeTomorrowView.swift */,
@@ -142,6 +145,7 @@
 				A00000000000000000000005 /* Views/ChangeTomorrowView.swift in Sources */,
 				A00000000000000000000006 /* Views/RoutineSettingsView.swift in Sources */,
 				A00000000000000000000007 /* Models/AlarmScheduler.swift in Sources */,
+				A00000000000000000000008 /* Views/SomioTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
