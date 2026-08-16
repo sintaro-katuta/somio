@@ -24,15 +24,16 @@ final class AlarmStore {
 
     init(defaults: UserDefaults = .standard) {
         let calendar = Calendar.current
-        weekdayTime = defaults.object(forKey: Key.weekdayTime) as? Date
-            ?? calendar.date(bySettingHour: 7, minute: 0, second: 0, of: .now)!
+        let defaultWeekdayTime = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: .now)!
+        let storedWeekdayTime = defaults.object(forKey: Key.weekdayTime) as? Date ?? defaultWeekdayTime
+        weekdayTime = storedWeekdayTime
         weekendTime = defaults.object(forKey: Key.weekendTime) as? Date
             ?? calendar.date(bySettingHour: 8, minute: 30, second: 0, of: .now)!
 
         let overrideDate = defaults.object(forKey: Key.overrideDate) as? Date
         switch defaults.string(forKey: Key.overrideKind) {
         case "alarm" where overrideDate != nil:
-            tomorrowOverride = .alarm(defaults.object(forKey: Key.overrideTime) as? Date ?? weekdayTime)
+            tomorrowOverride = .alarm(defaults.object(forKey: Key.overrideTime) as? Date ?? storedWeekdayTime)
         case "skip" where overrideDate != nil:
             tomorrowOverride = .skip
         default:
