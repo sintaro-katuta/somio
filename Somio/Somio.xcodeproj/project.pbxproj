@@ -1,65 +1,257 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
+	classes = {
+	};
 	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		A00000000000000000000001 /* SomioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000011 /* SomioApp.swift */; };
-		A00000000000000000000002 /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* AlarmStore.swift */; };
-		A00000000000000000000003 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* HomeView.swift */; };
-		A00000000000000000000004 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* OnboardingView.swift */; };
-		A00000000000000000000005 /* ChangeTomorrowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* ChangeTomorrowView.swift */; };
-		A00000000000000000000006 /* RoutineSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* RoutineSettingsView.swift */; };
+		A00000000000000000000002 /* Models/AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* Models/AlarmStore.swift */; };
+		A00000000000000000000003 /* Views/HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Views/HomeView.swift */; };
+		A00000000000000000000004 /* Views/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* Views/OnboardingView.swift */; };
+		A00000000000000000000005 /* Views/ChangeTomorrowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Views/ChangeTomorrowView.swift */; };
+		A00000000000000000000006 /* Views/RoutineSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* Views/RoutineSettingsView.swift */; };
+		A00000000000000000000007 /* Models/AlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* Models/AlarmScheduler.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A00000000000000000000010 /* Somio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Somio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000011 /* SomioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SomioApp.swift; sourceTree = "<group>"; };
-		A00000000000000000000012 /* AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AlarmStore.swift; sourceTree = "<group>"; };
-		A00000000000000000000013 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/HomeView.swift; sourceTree = "<group>"; };
-		A00000000000000000000014 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/OnboardingView.swift; sourceTree = "<group>"; };
-		A00000000000000000000015 /* ChangeTomorrowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ChangeTomorrowView.swift; sourceTree = "<group>"; };
-		A00000000000000000000016 /* RoutineSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RoutineSettingsView.swift; sourceTree = "<group>"; };
+		A00000000000000000000012 /* Models/AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AlarmStore.swift; sourceTree = "<group>"; };
+		A00000000000000000000013 /* Views/HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/HomeView.swift; sourceTree = "<group>"; };
+		A00000000000000000000014 /* Views/OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/OnboardingView.swift; sourceTree = "<group>"; };
+		A00000000000000000000015 /* Views/ChangeTomorrowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ChangeTomorrowView.swift; sourceTree = "<group>"; };
+		A00000000000000000000016 /* Views/RoutineSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RoutineSettingsView.swift; sourceTree = "<group>"; };
+		A00000000000000000000017 /* Models/AlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AlarmScheduler.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A00000000000000000000020 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A00000000000000000000030 = {isa = PBXGroup; children = (A00000000000000000000031 /* Somio */, A00000000000000000000032 /* Products */); sourceTree = "<group>"; };
-		A00000000000000000000031 /* Somio */ = {isa = PBXGroup; children = (A00000000000000000000011 /* SomioApp.swift */, A00000000000000000000012 /* AlarmStore.swift */, A00000000000000000000013 /* HomeView.swift */, A00000000000000000000014 /* OnboardingView.swift */, A00000000000000000000015 /* ChangeTomorrowView.swift */, A00000000000000000000016 /* RoutineSettingsView.swift */); name = Somio; sourceTree = "<group>"; };
-		A00000000000000000000032 /* Products */ = {isa = PBXGroup; children = (A00000000000000000000010 /* Somio.app */); name = Products; sourceTree = "<group>"; };
+		A00000000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000031 /* Somio */,
+				A00000000000000000000032 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000031 /* Somio */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000011 /* SomioApp.swift */,
+				A00000000000000000000012 /* Models/AlarmStore.swift */,
+				A00000000000000000000017 /* Models/AlarmScheduler.swift */,
+				A00000000000000000000013 /* Views/HomeView.swift */,
+				A00000000000000000000014 /* Views/OnboardingView.swift */,
+				A00000000000000000000015 /* Views/ChangeTomorrowView.swift */,
+				A00000000000000000000016 /* Views/RoutineSettingsView.swift */,
+			);
+			name = Somio;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000032 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000010 /* Somio.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A00000000000000000000040 /* Somio */ = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000041 /* Build configuration list for PBXNativeTarget \"Somio\" */; buildPhases = (A00000000000000000000042 /* Sources */, A00000000000000000000020 /* Frameworks */, A00000000000000000000043 /* Resources */); buildRules = (); dependencies = (); name = Somio; productName = Somio; productReference = A00000000000000000000010 /* Somio.app */; productType = "com.apple.product-type.application"; };
+		A00000000000000000000040 /* Somio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000041 /* Build configuration list for PBXNativeTarget "Somio" */;
+			buildPhases = (
+				A00000000000000000000042 /* Sources */,
+				A00000000000000000000020 /* Frameworks */,
+				A00000000000000000000043 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Somio;
+			productName = Somio;
+			productReference = A00000000000000000000010 /* Somio.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A00000000000000000000050 /* Project object */ = {isa = PBXProject; attributes = { LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { A00000000000000000000040 = { CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = A00000000000000000000051 /* Build configuration list for PBXProject \"Somio\" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A00000000000000000000030; productRefGroup = A00000000000000000000032 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000040 /* Somio */); };
+		A00000000000000000000050 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A00000000000000000000040 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000051 /* Build configuration list for PBXProject "Somio" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000030;
+			productRefGroup = A00000000000000000000032 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000040 /* Somio */,
+			);
+		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A00000000000000000000043 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000043 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A00000000000000000000042 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001 /* SomioApp.swift in Sources */, A00000000000000000000002 /* AlarmStore.swift in Sources */, A00000000000000000000003 /* HomeView.swift in Sources */, A00000000000000000000004 /* OnboardingView.swift in Sources */, A00000000000000000000005 /* ChangeTomorrowView.swift in Sources */, A00000000000000000000006 /* RoutineSettingsView.swift in Sources */); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000042 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000001 /* SomioApp.swift in Sources */,
+				A00000000000000000000002 /* Models/AlarmStore.swift in Sources */,
+				A00000000000000000000003 /* Views/HomeView.swift in Sources */,
+				A00000000000000000000004 /* Views/OnboardingView.swift in Sources */,
+				A00000000000000000000005 /* Views/ChangeTomorrowView.swift in Sources */,
+				A00000000000000000000006 /* Views/RoutineSettingsView.swift in Sources */,
+				A00000000000000000000007 /* Models/AlarmScheduler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		A00000000000000000000060 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; GCC_OPTIMIZATION_LEVEL = 0; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
-		A00000000000000000000061 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; GCC_C_LANGUAGE_STANDARD = gnu17; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
-		A00000000000000000000062 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = ""; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Somio; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = com.sintarokatuta.somio; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
-		A00000000000000000000063 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = ""; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Somio; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = com.sintarokatuta.somio; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		A00000000000000000000060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000000061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		A00000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3S89L94PY;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Somio;
+				INFOPLIST_KEY_NSAlarmKitUsageDescription = "Somioは設定した起床アラームを時間どおりにお知らせするために使用します。";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sintarokatuta.somio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3S89L94PY;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Somio;
+				INFOPLIST_KEY_NSAlarmKitUsageDescription = "Somioは設定した起床アラームを時間どおりにお知らせするために使用します。";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sintarokatuta.somio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A00000000000000000000051 /* Build configuration list for PBXProject \"Somio\" */ = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000060 /* Debug */, A00000000000000000000061 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		A00000000000000000000041 /* Build configuration list for PBXNativeTarget \"Somio\" */ = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000062 /* Debug */, A00000000000000000000063 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A00000000000000000000041 /* Build configuration list for PBXNativeTarget "Somio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000062 /* Debug */,
+				A00000000000000000000063 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000051 /* Build configuration list for PBXProject "Somio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000060 /* Debug */,
+				A00000000000000000000061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
 	rootObject = A00000000000000000000050 /* Project object */;

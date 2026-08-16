@@ -21,6 +21,7 @@ final class AlarmStore {
     var weekdayTime: Date { didSet { persist() } }
     var weekendTime: Date { didSet { persist() } }
     var tomorrowOverride: TomorrowOverride { didSet { persist() } }
+    let scheduler = AlarmScheduler()
 
     init(defaults: UserDefaults = .standard) {
         let calendar = Calendar.current
@@ -45,14 +46,27 @@ final class AlarmStore {
 
     func setTomorrowAlarm(at time: Date) {
         tomorrowOverride = .alarm(time)
+        scheduleNextAlarm()
     }
 
     func skipTomorrow() {
         tomorrowOverride = .skip
+        scheduleNextAlarm()
     }
 
     func clearTomorrowOverride() {
         tomorrowOverride = .none
+        scheduleNextAlarm()
+    }
+
+    func authorizeAndSchedule() async {
+        guard await scheduler.requestAuthorization() else { return }
+        scheduleNextAlarm()
+    }
+
+    func scheduleNextAlarm() {
+        let nextDate = alarmTimeForTomorrow()
+        Task { await scheduler.replaceNextAlarm(at: nextDate) }
     }
 
     func routineTime(for date: Date, calendar: Calendar = .current) -> Date {
@@ -92,6 +106,7 @@ final class AlarmStore {
         guard let date = defaults.object(forKey: Key.overrideDate) as? Date else { return }
         if Calendar.current.startOfDay(for: date) < Calendar.current.startOfDay(for: now) {
             tomorrowOverride = .none
+            scheduleNextAlarm()
         }
     }
 

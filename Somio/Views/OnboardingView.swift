@@ -23,7 +23,12 @@ struct OnboardingView: View {
                 .padding()
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
-                Button("このルールで始める", action: onComplete)
+                Button("このルールで始める") {
+                    Task {
+                        await store.authorizeAndSchedule()
+                        onComplete()
+                    }
+                }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .frame(maxWidth: .infinity)
