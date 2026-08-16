@@ -1,88 +1,88 @@
-# Somio — Product Requirements
+# Somio — プロダクト要件
 
-## Concept
+## コンセプト
 
-> Usual mornings need no setup.
+> いつもの朝は、もう設定しなくていい。
 
-Somio remembers a person's normal wake-up routine. On the occasional day their schedule changes, they can change **only tomorrow's** alarm. That change expires automatically after the alarm, so the usual routine is never lost or left in the wrong state.
+Somioは、普段の起床ルールを覚えておき、予定が変わる日だけ**明日限定**でアラームを変更できるアプリです。一時変更はアラーム後に自動で失効するため、通常のルールが失われたり、誤った時刻のまま残ったりしません。
 
-## Primary persona
+## 主ペルソナ
 
-An office worker who normally wakes at a fixed time on weekdays and a different time on weekends, but has occasional exceptions such as an afternoon start, an early meeting, or a day off.
+平日は決まった時刻、休日は別の時刻に起きる会社員。午後出勤・早朝会議・休暇など、月に数回の例外があります。
 
-They are tired before bed and do not want to manage a list of alarms. Their main anxiety is: “Did I set tomorrow correctly, and will I forget to change it back?”
+寝る前は疲れており、アラームの一覧を管理したくありません。主な不安は「明日は正しい時刻にセットされているか」「変更した後に戻し忘れないか」です。
 
-## Problem to solve
+## 解決したい課題
 
-The iPhone Clock app supports repeating alarms, but exception days require editing or enabling/disabling normal alarms. This creates a reset task and the risk of forgetting it.
+iPhone標準の時計アプリには繰り返しアラームがありますが、例外の日には通常アラームを編集するか、有効・無効を切り替える必要があります。これは元に戻す作業と、戻し忘れのリスクを生みます。
 
-Somio solves this by separating:
+Somioは、次の二つを分けて扱います。
 
-- a persistent **usual routine**
-- a temporary **tomorrow-only override**
+- 継続する**いつもの起床ルール**
+- 一日だけの**明日限定の変更**
 
-## MVP promise
+## MVPで約束すること
 
-1. A user sets their usual weekday and weekend wake-up times once.
-2. Somio automatically selects the next applicable routine alarm.
-3. When tomorrow is different, the user can replace it with a one-day alarm or skip it.
-4. The home screen always states the next alarm and whether it is routine or temporary.
-5. Once a temporary alarm has occurred, Somio returns to the usual routine automatically.
+1. ユーザーは平日・休日の普段の起床時刻を一度だけ設定する。
+2. Somioは次に適用すべき通常アラームを自動で選択する。
+3. 明日だけ違う場合、ユーザーは一日限定の時刻変更またはスキップを指定できる。
+4. ホーム画面には、次回アラームと通常／一時変更の状態を常に表示する。
+5. 一時変更のアラームが終わると、Somioは通常ルールへ自動で戻る。
 
-## MVP flow
+## MVPフロー
 
-### First use
+### 初回利用
 
-1. Set weekday wake-up time.
-2. Set weekend wake-up time.
-3. Confirm sound and snooze defaults.
-4. Grant required notification/alarm permission.
+1. 平日の起床時刻を設定する。
+2. 休日の起床時刻を設定する。
+3. アラーム音とスヌーズの初期設定を確認する。
+4. 必要な通知・アラーム権限を許可する。
 
-### Usual night
+### 普段の夜
 
-No action is required. The home screen, if opened, shows the next wake-up time, its source, and time remaining.
+操作は不要です。ホーム画面を開いた場合は、次回の起床時刻、その根拠、残り時間を確認できます。
 
-### Exception night
+### 例外の夜
 
-1. Tap “Change tomorrow only”.
-2. Choose a time, or choose “No alarm tomorrow”.
-3. Confirm the summary: tomorrow's time and the routine that will resume afterwards.
+1. 「明日だけ変更」を押す。
+2. 時刻、または「明日は鳴らさない」を選ぶ。
+3. 明日の時刻と、その後に復帰する通常ルールを確認する。
 
-### After waking
+### 起床後
 
-The one-day change expires automatically. The following alarm follows the usual routine.
+一日限定の変更は自動で失効します。次回以降は通常ルールに従います。
 
-## MVP features
+## MVP機能
 
-- Weekday and weekend routine times
-- Automatic selection of the next routine alarm based on day of week
-- One-day time override
-- One-day skip
-- Next-alarm status and origin (routine / one-day change)
-- Alarm sound and snooze configuration
-- Local persistence
-- Clear permission and unavailable-state guidance
+- 平日・休日の起床ルール
+- 曜日に基づく次回通常アラームの自動選択
+- 明日限定の時刻変更
+- 明日限定のアラームスキップ
+- 次回アラームの状態と根拠（通常／一時変更）の表示
+- アラーム音とスヌーズの設定
+- 端末内へのデータ保存
+- 権限不足・利用不可時の明確な案内
 
-## Non-goals for MVP
+## MVPの非目標
 
-- Calendar integration or calendar-event interpretation
-- Multiple independently managed alarm lists
-- Sleep tracking or Health integration
-- Accounts, cloud sync, Apple Watch, widgets, or Shortcuts
-- Music streaming, social features, and gamification
+- カレンダー連携・カレンダー予定の解釈
+- 複数アラームを自由に一覧管理する機能
+- 睡眠計測・ヘルスケア連携
+- アカウント、クラウド同期、Apple Watch、ウィジェット、ショートカット
+- 音楽ストリーミング、ソーシャル機能、ゲーミフィケーション
 
-## Product principles
+## 設計原則
 
-- Do not make the user decide or confirm a normal morning every night.
-- Make an exception take only a few deliberate interactions.
-- Never require the user to remember to restore the usual setting.
-- Show exactly what will happen next; do not hide state behind a settings list.
-- Prefer predictable, explainable behavior over speculative automation.
-- Keep all initial data on device and minimize permissions.
+- 普段の朝について、毎晩の判断や確認を求めない。
+- 例外の設定は、少ない意図的な操作で完了させる。
+- 通常の起床ルールを戻す作業を、ユーザーに記憶させない。
+- 次に何が起きるかを明確に表示し、設定一覧の奥へ状態を隠さない。
+- 推測による自動化よりも、予測できて説明可能な動作を優先する。
+- 初期データは端末内に保持し、権限を最小限にする。
 
-## Platform direction
+## プラットフォーム方針
 
-- iPhone-first
-- Swift and SwiftUI
-- Local-first persistence
-- The implementation must accurately communicate iOS alarm/background limitations; no unsupported “guaranteed alarm” claims.
+- iPhoneを最優先とする。
+- SwiftとSwiftUIで実装する。
+- ローカルファーストでデータを保存する。
+- iOSのアラーム・バックグラウンド制約を正確に伝え、保証できないアラーム動作を約束しない。

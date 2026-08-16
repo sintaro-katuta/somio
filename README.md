@@ -1,15 +1,15 @@
 # Somio
 
-Somio is an iPhone alarm app for people whose wake-up time is usually fixed, but occasionally changes.
+Somioは、普段の起床時刻は決まっている一方で、ときどき例外がある人のためのiPhoneアラームアプリです。
 
-**Usual mornings need no setup. Change only tomorrow when it is different.**
+**いつもの朝は、もう設定しなくていい。変わる明日だけ変えればいい。**
 
-## Product direction
+## プロダクトの方向性
 
-Somio preserves a user's usual wake-up routine and lets them safely override only the next alarm. A one-day override automatically expires after that alarm, returning to the normal routine without manual cleanup.
+Somioは普段の起床ルールを保持し、次回のアラームだけを安全に一時変更できます。一日限定の変更はアラーム後に自動で失効するため、通常のルールへ手動で戻す必要がありません。
 
-See [the product requirements](docs/product-requirements.md) for the MVP scope and decisions.
+MVPのスコープと判断は、[プロダクト要件](docs/product-requirements.md)を参照してください。
 
-## Status
+## 現在の状態
 
-Planning. The initial repository contains the product definition and implementation backlog; the SwiftUI app will follow.
+企画中です。このリポジトリにはプロダクト定義と実装バックログを置いており、次にSwiftUIアプリを実装します。
