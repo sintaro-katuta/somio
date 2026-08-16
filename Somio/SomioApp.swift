@@ -7,7 +7,8 @@ struct SomioApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
+            ZStack {
+                SomioTheme.mist.ignoresSafeArea()
                 if hasCompletedSetup {
                     HomeView(store: store)
                 } else {
@@ -16,6 +17,7 @@ struct SomioApp: App {
                     }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .tint(.indigo)
         }
     }

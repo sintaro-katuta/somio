@@ -58,6 +58,7 @@ struct HomeView: View {
             }
             .onAppear { store.expireOverrideIfNeeded(now: .now) }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder

@@ -46,5 +46,6 @@ struct OnboardingView: View {
                 Text("Somioは、設定した時刻に確実にお知らせするためにアラームの許可を使用します。")
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

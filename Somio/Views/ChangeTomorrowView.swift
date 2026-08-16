@@ -55,6 +55,7 @@ struct ChangeTomorrowView: View {
                 else { selectedTime = store.alarmTimeForTomorrow() ?? store.weekdayTime }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var actionArea: some View {
